@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MiniEcommerce.Api/MiniEcommerce.Api.csproj" />
+  <Project Path="MiniEcommerce.Tests/MiniEcommerce.Tests.csproj" />
+</Solution>
