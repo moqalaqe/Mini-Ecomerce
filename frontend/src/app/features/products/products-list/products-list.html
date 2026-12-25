@@ -3,6 +3,8 @@
   <input id="product-search" type="search" placeholder="Search by name" [formControl]="search" />
 </div>
 
+<p class="cart-message" role="status">{{ cartMessage() }}</p>
+
 @if (state$ | async; as state) {
   <div aria-live="polite">
     @if (state.loading) {
@@ -14,7 +16,8 @@
     } @else {
       <div class="product-grid">
         @for (product of state.products; track product.id) {
-          <app-product-card [product]="product" />
+          <app-product-card [product]="product" [quantityInCart]="cart.quantityFor(product.id)"
+            (addToCart)="addToCart($event)" />
         }
       </div>
     }

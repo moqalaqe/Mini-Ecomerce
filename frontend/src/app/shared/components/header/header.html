@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/products">Mini Ecommerce</a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/products" routerLinkActive="active" ariaCurrentWhenActive="page">Products</a>
+      <a
+        routerLink="/cart"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        [attr.aria-label]="'Cart, ' + cart.itemCount() + ' items'"
+      >
+        Cart <span class="badge" aria-hidden="true">{{ cart.itemCount() }}</span>
+      </a>
+    </nav>
+  </div>
+</header>

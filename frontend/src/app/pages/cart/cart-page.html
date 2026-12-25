@@ -1,0 +1,56 @@
+<section class="cart-page" aria-labelledby="cart-title">
+  <header>
+    <h1 id="cart-title">Your cart</h1>
+    <p>Review your selected products.</p>
+  </header>
+
+  @if (cart.itemCount() === 0) {
+    <div class="empty">
+      <p>Your cart is empty.</p>
+      <a routerLink="/products">Browse products</a>
+    </div>
+  } @else {
+    <div class="items">
+      @for (item of cart.items(); track item.product.id) {
+        <article class="cart-item">
+          <img [src]="item.product.imageUrl" [alt]="item.product.name" />
+          <div class="item-info">
+            <h2>{{ item.product.name }}</h2>
+            <p>{{ item.product.price | currency: 'USD' }} each</p>
+            <div class="quantity" [attr.aria-label]="'Quantity for ' + item.product.name">
+              <button
+                type="button"
+                [disabled]="item.quantity <= 1"
+                [attr.aria-label]="'Decrease quantity of ' + item.product.name"
+                (click)="cart.setQuantity(item.product.id, item.quantity - 1)"
+              >
+                −
+              </button>
+              <span>{{ item.quantity }}</span>
+              <button
+                type="button"
+                [disabled]="item.quantity >= item.product.stockQuantity"
+                [attr.aria-label]="'Increase quantity of ' + item.product.name"
+                (click)="cart.setQuantity(item.product.id, item.quantity + 1)"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div class="item-actions">
+            <strong>{{ item.product.price * item.quantity | currency: 'USD' }}</strong>
+            <button type="button" class="remove" (click)="cart.removeProduct(item.product.id)">
+              Remove
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+    <footer class="summary">
+      <button type="button" class="remove" (click)="cart.clear()">Clear cart</button>
+      <p>
+        Total <strong>{{ cart.total() | currency: 'USD' }}</strong>
+      </p>
+    </footer>
+  }
+</section>

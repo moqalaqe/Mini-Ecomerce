@@ -11,5 +11,12 @@
         @else { {{ product().stockQuantity }} in stock }
       </span>
     </div>
+    <button type="button" class="add-button"
+      [disabled]="!product().isActive || quantityInCart() >= product().stockQuantity"
+      (click)="addToCart.emit(product())">
+      @if (!product().isActive || product().stockQuantity === 0) { Unavailable }
+      @else if (quantityInCart() >= product().stockQuantity) { Stock limit reached }
+      @else { Add to cart }
+    </button>
   </div>
 </article>

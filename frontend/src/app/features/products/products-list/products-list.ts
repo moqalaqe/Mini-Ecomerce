@@ -1,10 +1,11 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { catchError, debounceTime, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ProductDto } from '../../../core/models/product.dto';
 import { ProductsService } from '../../../core/services/products.service';
+import { CartService } from '../../../core/services/cart.service';
 import { ProductCard } from '../../../shared/components/product-card/product-card';
 
 interface ProductsListState {
@@ -21,7 +22,13 @@ interface ProductsListState {
 })
 export class ProductsList {
   private readonly productsService = inject(ProductsService);
+  readonly cart = inject(CartService);
+  readonly cartMessage = signal('');
   readonly search = new FormControl('', { nonNullable: true });
+
+  addToCart(product: ProductDto): void {
+    if (this.cart.addProduct(product)) this.cartMessage.set(`${product.name} added to cart.`);
+  }
 
   readonly state$ = this.search.valueChanges.pipe(
     startWith(''),

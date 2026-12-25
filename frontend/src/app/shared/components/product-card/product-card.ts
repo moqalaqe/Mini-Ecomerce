@@ -1,5 +1,5 @@
 import { CurrencyPipe } from '@angular/common';
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ProductDto } from '../../../core/models/product.dto';
 
 @Component({
@@ -10,4 +10,6 @@ import { ProductDto } from '../../../core/models/product.dto';
 })
 export class ProductCard {
   readonly product = input.required<ProductDto>();
+  readonly quantityInCart = input(0);
+  readonly addToCart = output<ProductDto>();
 }

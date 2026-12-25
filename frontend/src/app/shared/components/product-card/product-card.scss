@@ -18,3 +18,5 @@ h2 { margin: 0; font-size: 1.2rem; letter-spacing: -0.025em; }
 strong { font-size: 1.2rem; }
 .details span { color: #176348; background: #e2f4eb; border-radius: 2rem; padding: 0.2rem 0.65rem; font-size: 0.8rem; }
 .details .unavailable { color: #854d0e; background: #fef3c7; }
+.add-button { margin-top: 1rem; border: 0; border-radius: 0.65rem; padding: 0.7rem 1rem; background: #24415e; color: #fff; font-weight: 600; cursor: pointer; }
+.add-button:disabled { background: #e2e8f0; color: #64748b; cursor: not-allowed; }
