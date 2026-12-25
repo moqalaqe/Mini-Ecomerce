@@ -1,0 +1,19 @@
+:host { display: block; min-height: 100vh; }
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #dce3eb;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+a { color: #24415e; text-decoration: none; }
+.brand { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.04em; }
+nav a { font-weight: 600; }

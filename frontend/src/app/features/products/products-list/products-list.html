@@ -1,0 +1,22 @@
+<div class="search">
+  <label for="product-search">Search products</label>
+  <input id="product-search" type="search" placeholder="Search by name" [formControl]="search" />
+</div>
+
+@if (state$ | async; as state) {
+  <div aria-live="polite">
+    @if (state.loading) {
+      <p class="message">Loading products…</p>
+    } @else if (state.error) {
+      <p class="message" role="alert">{{ state.error }}</p>
+    } @else if (state.products.length === 0) {
+      <p class="message">No products found.</p>
+    } @else {
+      <div class="product-grid">
+        @for (product of state.products; track product.id) {
+          <app-product-card [product]="product" />
+        }
+      </div>
+    }
+  </div>
+}

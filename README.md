@@ -11,10 +11,13 @@ The HTTP launch profile listens on `http://localhost:5132`.
 - `GET /api/products?search=keyboard` filters by name.
 - `GET /api/products/1` returns one product or HTTP 404.
 
-## Run the API with Docker
+## Run the application with Docker
 
 From the repository root, run `docker compose -f backend/MiniEcomerce/compose.yaml up --build`.
-The API is available at `http://localhost:8081`. A named volume persists the SQLite database across container restarts.
+The Angular frontend is available at `http://localhost:4200` and the API at `http://localhost:8081`.
+A named volume persists the SQLite database across container restarts.
+
+To run Angular locally, use `npm ci` and `npm start` from the `frontend` directory. The development API URL is configured in `frontend/src/environments/environment.development.ts`.
 
 ## Migrations
 

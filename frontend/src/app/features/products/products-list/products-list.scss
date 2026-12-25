@@ -1,0 +1,5 @@
+.search { display: grid; gap: 0.4rem; max-width: 28rem; margin-bottom: 2rem; }
+label { font-size: 0.9rem; font-weight: 600; }
+input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #cbd5e1; border-radius: 0.65rem; background: #fff; color: inherit; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 1.25rem; }
+.message { color: #526176; padding: 1rem 0; }

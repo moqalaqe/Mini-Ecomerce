@@ -1,0 +1,15 @@
+<article class="card">
+  <img class="product-image" [src]="product().imageUrl" [alt]="product().name" loading="lazy" />
+  <div class="card-content">
+    <h2>{{ product().name }}</h2>
+    <p class="description">{{ product().description }}</p>
+    <div class="details">
+      <strong>{{ product().price | currency:'USD' }}</strong>
+      <span [class.unavailable]="!product().isActive || product().stockQuantity === 0">
+        @if (!product().isActive) { Inactive }
+        @else if (product().stockQuantity === 0) { Out of stock }
+        @else { {{ product().stockQuantity }} in stock }
+      </span>
+    </div>
+  </div>
+</article>
