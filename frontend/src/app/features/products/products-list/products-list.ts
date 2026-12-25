@@ -2,7 +2,6 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { catchError, debounceTime, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
-import { environment } from '../../../../environments/environment';
 import { ProductDto } from '../../../core/models/product.dto';
 import { ProductsService } from '../../../core/services/products.service';
 import { CartService } from '../../../core/services/cart.service';
@@ -36,10 +35,7 @@ export class ProductsList {
     distinctUntilChanged(),
     switchMap(search => this.productsService.getProducts(search).pipe(
       map((products): ProductsListState => ({
-        products: products.map(product => ({
-          ...product,
-          imageUrl: new URL(product.imageUrl, new URL(environment.apiBaseUrl, window.location.origin)).href
-        })),
+        products,
         loading: false,
         error: null
       })),

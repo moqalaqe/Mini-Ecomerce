@@ -1,0 +1,10 @@
+:host { display: block; }
+.orders-page { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+header { margin-bottom: 1.75rem; }
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.05em; }
+p { margin: 0.4rem 0 0; color: #526176; }
+.orders { display: grid; gap: 1rem; }
+.order { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: #fff; border: 1px solid #dce3eb; border-radius: 1rem; padding: 1.25rem; }
+h2 { margin: 0; font-size: 1.2rem; }
+a { color: #24415e; font-weight: 600; }
+.error { color: #9f3030; }

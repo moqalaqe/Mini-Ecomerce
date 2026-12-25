@@ -49,7 +49,7 @@ function isCartItem(value: unknown): value is CartItem {
   return typeof product['id'] === 'number' && Number.isInteger(product['id']) &&
     typeof product['name'] === 'string' && typeof product['description'] === 'string' &&
     typeof product['price'] === 'number' && Number.isFinite(product['price']) &&
-    typeof product['imageUrl'] === 'string' && product['isActive'] === true &&
-    typeof product['stockQuantity'] === 'number' && Number.isInteger(product['stockQuantity']) &&
-    typeof quantity === 'number' && Number.isInteger(quantity) && quantity > 0 && quantity <= product['stockQuantity'];
+    typeof product['imageUrl'] === 'string' && typeof product['isActive'] === 'boolean' &&
+    typeof product['stockQuantity'] === 'number' && Number.isInteger(product['stockQuantity']) && product['stockQuantity'] >= 0 &&
+    typeof quantity === 'number' && Number.isInteger(quantity) && quantity > 0;
 }

@@ -10,5 +10,13 @@ export const routes: Routes = [
     path: 'cart',
     loadComponent: () => import('./pages/cart/cart-page').then(m => m.CartPage)
   },
+  {
+    path: 'orders',
+    loadComponent: () => import('./pages/orders/orders-page').then(m => m.OrdersPage)
+  },
+  {
+    path: 'orders/:id',
+    loadComponent: () => import('./pages/order-detail/order-detail-page').then(m => m.OrderDetailPage)
+  },
   { path: '**', redirectTo: 'products' }
 ];

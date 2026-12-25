@@ -89,7 +89,16 @@ h2 {
   align-items: center;
   justify-content: space-between;
   margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
+.checkout-button { display: inline-flex; align-items: center; gap: 0.6rem; background: #24415e; color: #fff; border: 0; border-radius: 0.65rem; padding: 0.75rem 1rem; font-weight: 600; cursor: pointer; }
+.checkout-button:disabled, button:disabled { cursor: not-allowed; }
+.error-banner { color: #842029; background: #fbe4e6; border: 1px solid #e9a9af; border-radius: 0.65rem; padding: 0.85rem 1rem; }
+.item-info .stock-warning { color: #9f3030; }
+.spinner { display: inline-block; width: 1rem; height: 1rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: middle; animation: spin 0.75s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.5s; } }
 .summary p {
   margin: 0;
 }

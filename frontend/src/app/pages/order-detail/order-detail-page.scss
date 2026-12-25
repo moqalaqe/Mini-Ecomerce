@@ -1,0 +1,9 @@
+.detail-page { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+a { color: #24415e; font-weight: 600; }
+header { margin: 1.5rem 0; }
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.05em; }
+p { margin: 0.4rem 0 0; color: #526176; }
+.order-card { background: #fff; border: 1px solid #dce3eb; border-radius: 1rem; padding: 1.25rem; }
+.line, footer { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; }
+.line + .line, footer { border-top: 1px solid #dce3eb; }
+.error { color: #9f3030; }

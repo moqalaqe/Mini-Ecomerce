@@ -10,6 +10,8 @@ export class CartService {
 
   readonly items = computed(() => this.cart().items);
   readonly itemCount = computed(() => this.items().reduce((count, item) => count + item.quantity, 0));
+  readonly canCheckout = computed(() => this.items().length > 0 && this.items().every(item =>
+    item.product.isActive && item.quantity <= item.product.stockQuantity));
   readonly total = computed(() => this.items().reduce(
     (cents, item) => cents + Math.round(item.product.price * 100) * item.quantity, 0
   ) / 100);
@@ -39,8 +41,16 @@ export class CartService {
   setQuantity(productId: number, quantity: number): void {
     if (!Number.isInteger(quantity)) return;
     this.updateCart(this.items().map(item => item.product.id === productId
-      ? { ...item, quantity: Math.max(1, Math.min(quantity, item.product.stockQuantity)) }
+      ? { ...item, quantity: Math.max(1, Math.min(quantity, Math.max(item.quantity, item.product.stockQuantity))) }
       : item));
+  }
+
+  refreshProducts(products: ProductDto[]): void {
+    const byId = new Map(products.map(product => [product.id, product]));
+    this.updateCart(this.items().map(item => ({
+      ...item,
+      product: byId.get(item.product.id) ?? { ...item.product, isActive: false, stockQuantity: 0 },
+    })));
   }
 
   removeProduct(productId: number): void {

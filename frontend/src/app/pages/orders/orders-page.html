@@ -1,0 +1,28 @@
+<section class="orders-page" aria-labelledby="orders-title">
+  <header>
+    <h1 id="orders-title">Order history</h1>
+    <p>View your previous orders.</p>
+  </header>
+  @if (state$ | async; as state) {
+    @if (state.loading) {
+      <p role="status">Loading orders…</p>
+    } @else if (state.error) {
+      <p class="error" role="alert">{{ state.error }}</p>
+    } @else if (state.orders.length === 0) {
+      <p>No orders yet. <a routerLink="/products">Browse products</a></p>
+    } @else {
+      <div class="orders">
+        @for (order of state.orders; track order.id) {
+          <article class="order">
+            <div>
+              <h2><a [routerLink]="['/orders', order.id]">Order #{{ order.id }}</a></h2>
+              <p>{{ order.createdAt | date: 'medium' }}</p>
+              <p>{{ order.items.length }} product lines</p>
+            </div>
+            <strong>{{ order.total | currency: 'USD' }}</strong>
+          </article>
+        }
+      </div>
+    }
+  }
+</section>

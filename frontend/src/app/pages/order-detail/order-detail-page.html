@@ -1,0 +1,24 @@
+<section class="detail-page" aria-label="Order details">
+  <a routerLink="/orders">← Order history</a>
+  @if (state$ | async; as state) {
+    @if (state.loading) {
+      <p role="status">Loading order…</p>
+    } @else if (state.error) {
+      <p role="alert" class="error">{{ state.error }}</p>
+    } @else if (state.order; as order) {
+      <header>
+        <h1>Order #{{ order.id }}</h1>
+        <p>{{ order.createdAt | date: 'medium' }}</p>
+      </header>
+      <div class="order-card">
+        @for (item of order.items; track item.id) {
+          <div class="line">
+            <div><strong>{{ item.productName }}</strong><p>{{ item.quantity }} × {{ item.unitPrice | currency: 'USD' }}</p></div>
+            <span>{{ item.quantity * item.unitPrice | currency: 'USD' }}</span>
+          </div>
+        }
+        <footer>Total <strong>{{ order.total | currency: 'USD' }}</strong></footer>
+      </div>
+    }
+  }
+</section>

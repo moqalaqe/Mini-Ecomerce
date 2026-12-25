@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ProductDto } from '../models/product.dto';
 
@@ -12,6 +12,9 @@ export class ProductsService {
   getProducts(search = ''): Observable<ProductDto[]> {
     const term = search.trim();
     const params = term ? new HttpParams().set('search', term) : undefined;
-    return this.http.get<ProductDto[]>(this.url, { params });
+    return this.http.get<ProductDto[]>(this.url, { params }).pipe(map(products => products.map(product => ({
+      ...product,
+      imageUrl: new URL(product.imageUrl, new URL(environment.apiBaseUrl, window.location.origin)).href,
+    }))));
   }
 }
