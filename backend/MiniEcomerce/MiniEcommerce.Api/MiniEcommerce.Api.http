@@ -1,0 +1,4 @@
+@api = http://localhost:5132
+
+GET {{api}}/api/products
+Accept: application/json

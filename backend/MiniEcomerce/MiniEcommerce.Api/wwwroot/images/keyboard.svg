@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <defs><pattern id="keys" width="23" height="21" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="19" height="16" rx="3" fill="#a3b8b3"/></pattern></defs>
+  <rect width="320" height="240" rx="20" fill="#e0efeb"/>
+  <rect x="28" y="75" width="264" height="96" rx="12" fill="#395650"/>
+  <rect x="44" y="83" width="230" height="63" fill="url(#keys)"/>
+  <rect x="102" y="148" width="116" height="13" rx="4" fill="#a3b8b3"/>
+</svg>

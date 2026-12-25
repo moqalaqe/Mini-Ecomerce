@@ -1,4 +1,3 @@
-@"
 # Visual Studio
 .vs/
 *.user
@@ -17,6 +16,8 @@ build/
 .env
 .env.*
 
-# Logs
+# Logs and local SQLite databases
 *.log
-"@ | Set-Content .gitignore
+*.db
+*.db-shm
+*.db-wal
