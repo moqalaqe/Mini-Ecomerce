@@ -70,9 +70,10 @@
     </div>
     <footer class="summary">
       <button type="button" class="remove" [disabled]="isSubmitting() || isRefreshingStock()" (click)="cart.clear()">Clear cart</button>
-      <p>
-        Total <strong>{{ cart.total() | currency: 'USD' }}</strong>
-      </p>
+      <div class="totals">
+        <p>Subtotal <span>{{ cart.subtotal() | currency: 'USD' }}</span></p>
+        <p>Total <strong>{{ cart.total() | currency: 'USD' }}</strong></p>
+      </div>
       <button type="button" class="checkout-button" [disabled]="isSubmitting() || isRefreshingStock() || stockRefreshFailed()" (click)="placeOrder()">
         @if (isSubmitting()) {
           <span class="spinner" aria-hidden="true"></span> Submitting order…

@@ -21,6 +21,10 @@ export class OrderDetailPage {
   private readonly route = inject(ActivatedRoute);
   private readonly orders = inject(OrdersService);
 
+  subtotal(order: OrderDto): number {
+    return order.items.reduce((cents, item) => cents + Math.round(item.unitPrice * 100) * item.quantity, 0) / 100;
+  }
+
   readonly state$ = this.route.paramMap.pipe(switchMap(params => {
     const id = Number(params.get('id'));
     if (!Number.isSafeInteger(id) || id < 1) {

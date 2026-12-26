@@ -6,4 +6,5 @@ p { margin: 0.4rem 0 0; color: #526176; }
 .order-card { background: #fff; border: 1px solid #dce3eb; border-radius: 1rem; padding: 1.25rem; }
 .line, footer { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 0; }
 .line + .line, footer { border-top: 1px solid #dce3eb; }
+.order-totals { display: block; }
 .error { color: #9f3030; }

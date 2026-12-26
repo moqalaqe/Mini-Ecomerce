@@ -12,9 +12,10 @@ export class CartService {
   readonly itemCount = computed(() => this.items().reduce((count, item) => count + item.quantity, 0));
   readonly canCheckout = computed(() => this.items().length > 0 && this.items().every(item =>
     item.product.isActive && item.quantity <= item.product.stockQuantity));
-  readonly total = computed(() => this.items().reduce(
+  readonly subtotal = computed(() => this.items().reduce(
     (cents, item) => cents + Math.round(item.product.price * 100) * item.quantity, 0
   ) / 100);
+  readonly total = computed(() => this.subtotal());
 
   constructor() {
     const stopWatching = watchCart(cart => this.cart.set(cart));
